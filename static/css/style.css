@@ -1,0 +1,473 @@
+/* ============================================================
+   EGRADEPRO — Design System
+   Signature: the "seal ring" — a circular mark referencing the
+   official seal on Philippine school report cards (SF9/Form 138),
+   used on the logo, sidebar avatar, and stat icons.
+   Type: Lexend (display/headings) + Inter (body) + IBM Plex Mono
+   (numeric data — grades, LRN, IDs) so records read like records.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+    /* Ink (primary) — deep navy, distinct from stock Bootstrap blue */
+    --ink: #14213D;
+    --ink-soft: #1F2E52;
+    --ink-softer: #2A3B66;
+
+    /* Gold (accent) — the "seal" color, used sparingly */
+    --gold: #C99A3C;
+    --gold-dark: #A67B24;
+    --gold-tint: #FBF1DC;
+
+    /* Status */
+    --success: #1F8A5F;
+    --success-tint: #E5F5EE;
+    --danger: #C1443C;
+    --danger-tint: #FBEAE8;
+    --warning: #C99A3C;
+    --warning-tint: #FBF1DC;
+    --info: #2B6CB0;
+    --info-tint: #E8F1FA;
+
+    /* Neutrals */
+    --bg: #F5F6F9;
+    --surface: #FFFFFF;
+    --text: #1B2333;
+    --text-muted: #667085;
+    --border: #E5E8EF;
+
+    --sidebar-width: 250px;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(20, 33, 61, 0.06), 0 1px 2px rgba(20, 33, 61, 0.04);
+    --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.08);
+    --shadow-lift: 0 14px 30px rgba(20, 33, 61, 0.14);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+}
+
+h1, h2, h3, h4, h5, h6, .page-title {
+    font-family: 'Lexend', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+/* Numeric / record data reads as data, not prose */
+.mono-figure, .stats-card h2, .stats-card h3, table td.data-cell,
+.table td:has(> .lrn), .lrn, .grade-value {
+    font-family: 'IBM Plex Mono', 'Consolas', monospace;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+    background: linear-gradient(185deg, var(--ink) 0%, var(--ink-soft) 100%);
+    min-height: 100vh;
+    height: 100vh;
+    color: white;
+    padding: 24px 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    overflow-y: hidden;
+    z-index: 1030;
+}
+
+.sidebar .logo {
+    font-family: 'Lexend', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 4px 8px 22px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.01em;
+}
+
+.sidebar .logo i {
+    display: none;
+}
+
+/* School logo image — drop a file at assets/images/logo.png to brand
+   the sidebar. Kept small and fixed so it never pushes the sidebar
+   taller than the viewport. */
+.sidebar-logo-img {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+}
+
+.sidebar .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 16px 12px 6px !important;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.72);
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 3px;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    position: relative;
+}
+
+.sidebar .nav-link i {
+    width: 22px;
+    text-align: center;
+    margin-right: 4px;
+    opacity: 0.9;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(2px);
+}
+
+.sidebar .nav-link.active {
+    background: rgba(201, 154, 60, 0.16);
+    color: white;
+    font-weight: 600;
+}
+
+.sidebar .nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 20px;
+    border-radius: 0 4px 4px 0;
+    background: var(--gold);
+}
+
+.sidebar .nav-link.text-danger {
+    color: #E8998F !important;
+}
+
+.sidebar hr {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   MAIN CONTENT / TOPBAR
+   ============================================================ */
+.main-content {
+    padding: 26px 32px;
+}
+
+/* Offset content for the fixed sidebar on tablet/desktop. Pages with
+   their own responsive <style> block (header.php, student portal pages)
+   already set this per-breakpoint with !important; this is the fallback
+   for any page that only links this stylesheet. */
+@media (min-width: 769px) {
+    .main-content {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+    }
+}
+
+.topbar {
+    background: var(--surface);
+    padding: 16px 26px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+}
+
+.topbar h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 19px;
+}
+
+.btn-logout {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background: #A63930;
+    color: white;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1060;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--ink-soft);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(20, 33, 61, 0.55);
+    z-index: 1040;
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+.stats-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+.stats-card h6 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.stats-card h2, .stats-card h3 {
+    color: var(--ink);
+    font-size: 30px;
+}
+
+.stats-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: relative;
+}
+
+.stats-icon::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.18;
+}
+
+/* ============================================================
+   CARDS / SURFACES / TABLES
+   ============================================================ */
+.card {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.table-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.table-container .table {
+    margin-bottom: 0;
+}
+
+.table-container .table thead th,
+.table thead th {
+    border-top: none;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: transparent;
+}
+
+.table tbody tr:hover {
+    background: rgba(20, 33, 61, 0.025);
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-label {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+}
+
+.form-control, .form-select {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    padding: 10px 14px;
+    font-size: 14.5px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ink-softer);
+    box-shadow: 0 0 0 3px rgba(20, 33, 61, 0.1);
+}
+
+/* ============================================================
+   BUTTONS — override Bootstrap primary to match ink/gold system
+   ============================================================ */
+.btn {
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 18px;
+}
+
+.btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background: var(--ink-soft) !important;
+    border-color: var(--ink-soft) !important;
+}
+
+.btn-outline-primary {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.btn-outline-primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.btn-warning, .badge.bg-warning {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: white !important;
+}
+
+/* Badges as status chips */
+.badge.bg-success { background: var(--success) !important; }
+.badge.bg-danger { background: var(--danger) !important; }
+.badge.bg-info { background: var(--info) !important; }
+
+/* Utility background tints for icon wells */
+.bg-primary.bg-opacity-10 { background: rgba(20, 33, 61, 0.08) !important; }
+.text-primary { color: var(--ink) !important; }
+
+/* ============================================================
+   FLASH MESSAGES
+   ============================================================ */
+.flash-alert {
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    font-weight: 500;
+}
+
+.flash-alert.alert-success {
+    background: var(--success-tint);
+    border-color: rgba(31, 138, 95, 0.25);
+    color: #156B49;
+}
+
+.flash-alert.alert-danger {
+    background: var(--danger-tint);
+    border-color: rgba(193, 68, 60, 0.25);
+    color: #8C332C;
+}
+
+/* ============================================================
+   AVATAR CHIPS (users table, etc.)
+   ============================================================ */
+.avatar-chip {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lexend', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: white;
+    flex-shrink: 0;
+    letter-spacing: 0;
+}
+
+/* ============================================================
+   PROGRESS BARS (capacity meters, etc.)
+   ============================================================ */
+.capacity-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.capacity-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--ink);
+    transition: width 0.3s ease;
+}
+
+.capacity-fill.is-full {
+    background: var(--danger);
+}
+
+.capacity-fill.is-near {
+    background: var(--gold);
+}
